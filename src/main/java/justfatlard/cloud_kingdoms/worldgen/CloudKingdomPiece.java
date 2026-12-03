@@ -1,5 +1,6 @@
 package justfatlard.cloud_kingdoms.worldgen;
 
+import justfatlard.cloud_kingdoms.integration.MinicraftMiniatures;
 import justfatlard.cloud_kingdoms.CloudKingdoms;
 import justfatlard.cloud_kingdoms.block.ModBlocks;
 import justfatlard.cloud_kingdoms.gen.CloudField;
@@ -135,6 +136,9 @@ public class CloudKingdomPiece extends StructurePiece {
 
 			for (Plan.Spawn spawn : blueprint.spawns()) {
 				if (chunkBox.isInside(spawn.pos())) Encounters.spawn(level, spawn, random);
+			}
+			for (Plan.Miniature miniature : blueprint.miniatures()) {
+				if (chunkBox.isInside(miniature.pos())) MinicraftMiniatures.stand(level, miniature.pos(), miniature.what());
 			}
 
 			if (placed.add(chunkPos.pack()) && placed.size() >= chunksCovered()) {

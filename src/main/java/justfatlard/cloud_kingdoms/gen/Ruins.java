@@ -321,6 +321,12 @@ public final class Ruins {
 					Blocks.LILY_PAD.defaultBlockState());
 			}
 
+			// Something of the dream sat on the first pond's edge, with Minicraft there to make one.
+			if (i == 0) {
+				int[] lip = ring(radius).get(random.nextInt(Math.max(1, ring(radius).size())));
+				plan.miniature(new BlockPos(site.getX() + lip[0], rimY + 1, site.getZ() + lip[1]), "CREATURE");
+			}
+
 			// Frogs on the lip rather than in the water: they are the one thing here that belongs to
 			// both the pond and the deck, and a frog put in the middle of a bowl just swims.
 			int frogShare = Math.max(1, frogs / ponds);
@@ -780,6 +786,8 @@ public final class Ruins {
 		}
 
 		plan.chest(base.above(), Direction.NORTH);
+		// A model of a cloud spire in the outer hall, across from the spawners, with Minicraft there to make one.
+		plan.miniature(base.relative(hall.getClockWise(), inner + 2).above(), "template:cloud-kingdoms-justfatlard:structure/dream/cloud_spire.nbt");
 		// Walked round the chamber rather than drawn at random: four random draws from four
 		// directions collide often, and two shulkers sharing a block is one shulker's worth of
 		// fight with two shulkers' worth of drops.
@@ -910,6 +918,8 @@ public final class Ruins {
 		plan.set(hoard.getX(), baseY + 2, hoard.getZ(), Blocks.GILDED_BLACKSTONE.defaultBlockState());
 
 		plan.chest(shop(base, doorway, across, -HUT_HALF + 1, 0).above(), doorway);
+		BlockPos keepsake = shop(base, doorway, across, 0, HUT_HALF - 1);
+		plan.miniature(new BlockPos(keepsake.getX(), baseY + 1, keepsake.getZ()), "FURNITURE");
 	}
 
 	/**

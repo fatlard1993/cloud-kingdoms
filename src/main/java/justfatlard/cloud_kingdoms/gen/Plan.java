@@ -69,11 +69,18 @@ public final class Plan {
 	/** A mob spawner and what it is set to produce. */
 	public record Spawner(BlockPos pos, EntityType<?> entity) {}
 
+	/**
+	 * A spot for a miniature, where Minicraft is there to stand one: {@code what} is one of its
+	 * templates ("template:...") or the kind of piece that fits ("FURNITURE", "CREATURE").
+	 */
+	public record Miniature(BlockPos pos, String what) {}
+
 	private final Map<BlockPos, BlockState> blocks = new LinkedHashMap<>();
 	private final List<Chest> chests = new ArrayList<>();
 	private final List<Spawn> spawns = new ArrayList<>();
 	private final List<Template> templates = new ArrayList<>();
 	private final List<Spawner> spawners = new ArrayList<>();
+	private final List<Miniature> miniatures = new ArrayList<>();
 
 	/** {@link #blocks} sorted by chunk, built on first ask. Volatile because chunk workers share a plan. */
 	private volatile Map<Long, List<Map.Entry<BlockPos, BlockState>>> blocksByChunk;
@@ -129,6 +136,14 @@ public final class Plan {
 
 	public List<Spawn> spawns() {
 		return spawns;
+	}
+
+	public void miniature(BlockPos pos, String what) {
+		miniatures.add(new Miniature(pos.immutable(), what));
+	}
+
+	public List<Miniature> miniatures() {
+		return miniatures;
 	}
 
 	public List<Spawner> spawners() {
