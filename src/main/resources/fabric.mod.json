@@ -30,7 +30,8 @@
   },
   "suggests": {
     "block-tip": "*",
-    "village-quests-justfatlard": "*"
+    "village-quests-justfatlard": "*",
+    "minicraft-justfatlard": ">=0.4.0"
   },
   "custom": {
     "modmenu": {
