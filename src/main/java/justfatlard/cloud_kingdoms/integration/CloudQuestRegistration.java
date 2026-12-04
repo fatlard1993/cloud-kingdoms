@@ -9,6 +9,7 @@ import justfatlard.village_quests.api.QuestRegistry;
 import justfatlard.village_quests.quest.FetchItemQuest;
 import justfatlard.village_quests.quest.VillagerQuest;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -103,6 +104,11 @@ public final class CloudQuestRegistration {
 	public static void register() {
 		registerErrand();
 		registerRemarks();
+		// Both are answers about one world: the next world in the same game is another sky
+		ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+			STALKS.clear();
+			OVERHEAD.clear();
+		});
 		CloudKingdoms.LOGGER.info("Registered cloud remarks with Village Quests");
 	}
 
