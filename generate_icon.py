@@ -1,17 +1,30 @@
 #!/usr/bin/env python3
-"""Generate Cloud Kingdoms' mod menu icon: a keep standing on a cloud.
+"""Generate Cloud Kingdoms' mod menu icon: a kingdom in the sky and the
+beanstalk up to it.
 
-Villages in the sky, reached by a beanstalk, so the icon is a stone keep with battlements
-sitting on the mod's own cloud block against open sky. The keep is what makes it a kingdom
-rather than weather.
+A squared-off island of the mod's own cloud block floats in open blue sky, its
+underside flat the way the kingdoms' are. On it stands a spire's ruined
+watchtower in quartz bricks, its top broken away toward the front, a dark
+doorway and window in it. Up its left side, out of the bottom of the frame,
+climbs the mod's beanstalk, leaves and all, past the edge of the deck.
 
-Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow, the same
-script generated art approach as the rest of the suite. Deterministic: re-running produces
-identical bytes.
+The scene is drawn three-quarter from above, the way a Minecraft inventory
+block is, with a depth buffer. Every face is a texture laid at 1:1 (one
+texture pixel to one icon pixel), sheared to the view, never resampled or
+smoothed, and lit top, left and right like the game's own block icons. The
+beanstalk is built from the mod's own block model, element by element, its
+tilted leaves stepped a pixel at a time. A dark rim keeps the white of cloud and
+quartz apart from the sky at 32px.
+
+Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow,
+the same script generated art approach as the rest of the suite.
+Deterministic: re-running produces identical bytes.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
 
+import json
+import math
 import glob
 import os
 import struct
@@ -22,12 +35,11 @@ import zlib
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "src/main/resources/assets/cloud-kingdoms-justfatlard/icon.png")
 
-CLEAR = (0, 0, 0, 0)
 _JAR = None
 
 
 def minecraft_version():
-    """The version this mod targets, so the sprite is cut from the same jar the
+    """The version this mod targets, so the icon is cut from the same jar the
     mod is built against rather than whatever happens to be cached."""
     path = os.path.join(HERE, "gradle.properties")
     if not os.path.exists(path):
@@ -191,71 +203,199 @@ def write_png(path, pixels):
     print("wrote %s (%dx%d)" % (path, width, height))
 
 
-def scale(pixels, n):
-    """Nearest neighbour only: these are pixel textures, never smooth them."""
-    return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
-
-
-def blank(size=16):
-    return [[CLEAR] * size for _ in range(size)]
-
-
-def stamp(sprite, art, left, top):
-    """Lay art onto the sprite at (left, top); transparent source pixels leave
-    the sprite alone."""
-    for y, row in enumerate(art):
-        for x, px in enumerate(row):
-            if px[3] and 0 <= top + y < len(sprite) and 0 <= left + x < len(sprite[0]):
-                sprite[top + y][left + x] = px
-    return sprite
-
-
-def crop(pixels, left, top, width, height):
-    return [row[left:left + width] for row in pixels[top:top + height]]
+def shade(px, factor):
+    return (min(255, int(px[0] * factor)), min(255, int(px[1] * factor)),
+            min(255, int(px[2] * factor)), px[3])
 
 
 
-def here(path):
-    """A texture this mod ships, read from the repo rather than the jar."""
-    with open(os.path.join(HERE, path), "rb") as f:
+def tint(px, colour):
+    return (px[0] * colour[0] // 255, px[1] * colour[1] // 255,
+            px[2] * colour[2] // 255, px[3])
+
+
+SIZE = 128
+TOP, LEFT, RIGHT = 1.0, 0.82, 0.6
+
+
+class Canvas:
+    """A 128px square drawn in the isometric view of a Minecraft inventory
+    block: x runs down to the right, z down to the left, y up, one unit to a
+    screen pixel. Every face is a texture laid at 1:1, sheared to the view but
+    never resampled; a depth buffer sorts what hides what."""
+
+    def __init__(self, ox, oy, ground):
+        self.ox, self.oy = ox, oy
+        self.px = [[ground(x, y) for x in range(SIZE)] for y in range(SIZE)]
+        self.depth = [[None] * SIZE for _ in range(SIZE)]
+
+    def put(self, sx, sy, d, colour):
+        if 0 <= sx < SIZE and 0 <= sy < SIZE and colour[3]:
+            if self.depth[sy][sx] is None or d >= self.depth[sy][sx]:
+                self.depth[sy][sx] = d
+                self.px[sy][sx] = colour
+
+    def box(self, x0, y0, z0, w, h, d, left, right=None, top=None, paint=None):
+        """A solid box from (x0, y0, z0), w along x, h up, d along z. left is
+        the texture of the face toward +z, right toward +x, top the face
+        toward +y; each may be a texture or a function (u, v) -> colour, the
+        u and v counted in world units from the face's corner."""
+        right = right or left
+        top = top or left
+        x1, y1, z1 = x0 + w, y0 + h, z0 + d
+        xs = [x - z for x in (x0, x1) for z in (z0, z1)]
+        ys = [(x + z) / 2 - y for x in (x0, x1) for z in (z0, z1) for y in (y0, y1)]
+        for sy in range(int(min(ys)) + self.oy - 1, int(max(ys)) + self.oy + 2):
+            for sx in range(min(xs) + self.ox - 1, max(xs) + self.ox + 1):
+                X = sx - self.ox + 0.5
+                Y = sy - self.oy + 0.5
+                s = 2 * (Y + y1)
+                x, z = (s + X) / 2, (s - X) / 2
+                if x0 <= x < x1 and z0 <= z < z1:
+                    self.face(sx, sy, x + y1 + z, top, int(x), int(z), TOP)
+                    continue
+                z = x1 - X
+                y = (x1 + z) / 2 - Y
+                if z0 <= z < z1 and y0 <= y < y1:
+                    self.face(sx, sy, x1 + y + z, right, int(z1 - z), int(y1 - y), RIGHT)
+                    continue
+                x = X + z1
+                y = (x + z1) / 2 - Y
+                if x0 <= x < x1 and y0 <= y < y1:
+                    self.face(sx, sy, x + y + z1, left, int(x - x0), int(y1 - y), LEFT)
+
+    def face(self, sx, sy, d, tex, u, v, light):
+        c = tex(u, v) if callable(tex) else tex[v % len(tex)][u % len(tex[0])]
+        if c is not None and c[3]:
+            self.put(sx, sy, d, shade(c, light))
+
+    def rimmed(self, rim):
+        out = [row[:] for row in self.px]
+        for y in range(SIZE):
+            for x in range(SIZE):
+                if self.depth[y][x] is not None:
+                    continue
+                if any(0 <= y + dy < SIZE and 0 <= x + dx < SIZE
+                       and self.depth[y + dy][x + dx] is not None
+                       for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                    out[y][x] = rim
+        return out
+
+
+ASSETS = os.path.join(HERE, "src/main/resources/assets/cloud-kingdoms-justfatlard")
+SKY = (0x58, 0x8C, 0xE4, 0xFF)
+RIM = (0x1E, 0x2A, 0x44, 0xFF)
+DARK = (0x2A, 0x2A, 0x36, 0xFF)
+CELL = 8            # the island's grid, in icon pixels
+DECK = 16           # how thick the island is
+
+
+def mod_texture(name):
+    with open(os.path.join(ASSETS, "textures", name), "rb") as f:
         return decode_png(f.read())
 
 
-def sample(pixels, width, height):
-    """Nearest neighbour to any size, up or down. Pixel art is never smoothed."""
-    src_h, src_w = len(pixels), len(pixels[0])
-    return [[pixels[y * src_h // height][x * src_w // width] for x in range(width)]
-            for y in range(height)]
+def jitter(i, j):
+    """A fixed hash of an island cell in [0, 1)."""
+    v = ((i + 3) * 73856093 ^ (j - 3) * 19349663) & 0xFFFF
+    return (v * 2654435761 & 0xFFFF) / 65535
 
 
-def fill(colour, size=16):
-    return [[colour] * size for _ in range(size)]
+def uv_face(tex, uv, w, h, origin=(0, 0)):
+    """A face w by h that shows the model's uv rectangle of tex, stretched the
+    way the game stretches it. origin is subtracted first, for top faces, whose
+    u and v arrive in world units."""
+    u0, v0, u1, v1 = uv
+
+    def colour(u, v):
+        u -= origin[0]
+        v -= origin[1]
+        tu = u0 + (u + 0.5) * (u1 - u0) / max(1, w)
+        tv = v0 + (v + 0.5) * (v1 - v0) / max(1, h)
+        return tex[int(tv) % 16][int(tu) % 16]
+    return colour
 
 
-SKY = (128, 186, 234, 255)
-CLOUD_FROM = 11                      # where the cloud bank starts
-KEEP_LEFT, KEEP_RIGHT = 5, 12        # the keep's walls
-KEEP_TOP = 4
-MERLONS = (5, 7, 9, 11)              # the raised teeth of the battlement
+def element_slices(e):
+    """The model's boxes as axis-aligned slices. A leaf is tilted 22.5 degrees
+    about its origin; it is cut into one-pixel slices along its length, each
+    raised by what the tilt would raise it."""
+    lo = [round(c) for c in e["from"]]
+    hi = [round(c) for c in e["to"]]
+    rot = e.get("rotation")
+    if not rot:
+        yield lo, hi
+        return
+    slope = math.tan(math.radians(rot["angle"]))
+    o = rot["origin"]
+    if rot["axis"] == "z":
+        for x in range(lo[0], hi[0]):
+            dy = round((x + 0.5 - o[0]) * slope)
+            yield [x, lo[1] + dy, lo[2]], [x + 1, hi[1] + dy, hi[2]]
+    else:
+        for z in range(lo[2], hi[2]):
+            dy = round(-(z + 0.5 - o[2]) * slope)
+            yield [lo[0], lo[1] + dy, z], [hi[0], hi[1] + dy, z + 1]
+
+
+def beanstalk_block(c, stalk, model, bx, by, bz):
+    """One block of beanstalk, from the mod's model file, at (bx, by, bz)."""
+    with open(os.path.join(ASSETS, "models/block/%s.json" % model)) as f:
+        elements = json.load(f)["elements"]
+    for e in elements:
+        faces = e["faces"]
+        lo = [round(v) for v in e["from"]]
+        hi = [round(v) for v in e["to"]]
+        w, h, d = hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]
+        top = uv_face(stalk, faces["up"]["uv"], w, d, (bx + lo[0], bz + lo[2]))
+        south = uv_face(stalk, faces["south"]["uv"], w, h) if "south" in faces else top
+        east = uv_face(stalk, faces["east"]["uv"], d, h) if "east" in faces else top
+        for a, b in element_slices(e):
+            shift = a[0] - lo[0]
+            left = (lambda f, s: lambda u, v: f(u + s, v))(south, shift)
+            c.box(bx + a[0], by + a[1], bz + a[2], b[0] - a[0], b[1] - a[1], b[2] - a[2],
+                  left, east, top)
+
+
+def island(c, cloud, nx, nz, cut):
+    """Cloud cells on a grid, a few corners cut and a few raised a step, flat
+    underneath."""
+    for i in range(nx):
+        for j in range(nz):
+            if (i, j) in cut:
+                continue
+            step = 4 if 1 <= i < nx - 1 and 1 <= j < nz - 1 and jitter(i, j) > 0.6 else 0
+            c.box(i * CELL, -DECK, j * CELL, CELL, DECK + step, CELL, cloud)
+
+
+def ruined_tower(c, quartz, x0, z0, w=24, wall=4):
+    """A hollow square tower of wall columns, tall at the back and broken
+    away toward the front, a dark doorway and a window in it."""
+    n = w // wall
+    ring = [(i, 0) for i in range(n)] + [(n - 1, j) for j in range(1, n)]
+    ring += [(i, n - 1) for i in range(n - 2, -1, -1)] + [(0, j) for j in range(n - 2, 0, -1)]
+    jag = [0, -3, 2, -5, 1, -2, 3, 0, -4, 2, -1, 1, -3, 2, 0, -2, 1, -4, 2, 0]
+    for k, (i, j) in enumerate(ring):
+        height = int(34 + 10 * math.cos(2 * math.pi * k / len(ring) - 0.8) + jag[k % len(jag)])
+        c.box(x0 + i * wall, 0, z0 + j * wall, wall, height, wall, quartz)
+    c.box(x0 + wall, 0, z0 + wall, w - 2 * wall, 1, w - 2 * wall, [[DARK]])
+    c.box(x0 + 4, 0, z0 + w, 6, 12, 1, [[DARK]])        # doorway, front-left face
+    c.box(x0 + w, 14, z0 + 6, 1, 6, 3, [[DARK]])        # window, front-right face
 
 
 def build_icon():
-    sprite = fill(SKY)
-    cloud = here("src/main/resources/assets/cloud-kingdoms-justfatlard/textures/block/cloud.png")
-    brick = vanilla("block/stone_bricks.png")
-    for y in range(CLOUD_FROM, 16):
-        for x in range(16):
-            sprite[y][x] = cloud[y][x]
-    for y in range(KEEP_TOP, CLOUD_FROM):
-        for x in range(KEEP_LEFT, KEEP_RIGHT):
-            sprite[y][x] = brick[y][x]
-    for x in range(KEEP_LEFT, KEEP_RIGHT):
-        sprite[3][x] = brick[3][x]
-    for x in MERLONS:
-        sprite[2][x] = brick[2][x]
-    return scale(sprite, 8)
+    cloud = mod_texture("block/cloud.png")
+    stalk = mod_texture("block/beanstalk.png")
+    quartz = vanilla("block/quartz_bricks.png")
+
+    c = Canvas(76, 44, lambda x, y: SKY)
+    island(c, cloud, 7, 5, cut={(0, 0), (6, 4), (0, 4), (6, 0)})
+    ruined_tower(c, quartz, 18, 6)
+    # five blocks of stalk, the top one standing on the deck's level
+    for k in range(5):
+        beanstalk_block(c, stalk, ("beanstalk", "beanstalk_b")[k % 2], -10, 16 * (k - 4), 26)
+    return c.rimmed(RIM)
+
 
 if __name__ == "__main__":
-    icon = build_icon()
-    assert len(icon) == 128 and len(icon[0]) == 128, "mod menu icons are 128x128"
-    write_png(OUT, icon)
+    write_png(OUT, build_icon())
