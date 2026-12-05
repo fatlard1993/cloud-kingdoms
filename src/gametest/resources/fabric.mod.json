@@ -8,6 +8,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
+			"justfatlard.cloud_kingdoms.gametest.SmokeTest",
 			"justfatlard.cloud_kingdoms.gametest.Showcase"
 		]
 	},
