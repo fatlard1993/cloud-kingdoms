@@ -3,6 +3,11 @@
     "Clouds you can land on. From the ground they are weather and nothing else, but plant a magic bean and a beanstalk grows up to whatever is sitting on the cloud layer above you."
   ],
   "versions": {
+    "1.2.1": [
+      "Names Minicraft 0.4.0 or newer as the optional companion that stands miniatures in a kingdom.",
+      "Villagers forget which kingdoms are overhead and which stalks they have seen when the server stops, so the next world's sky is not answered from the last one's.",
+      "A mod menu icon: a cloud island high in blue sky with a ruined quartz watchtower on it, the beanstalk climbing up its side from below."
+    ],
     "1.2.0": [
       "With Minicraft installed, a citadel keeps a model of a spire, a homestead a piece of furniture and a tarn something of the dream by its pond, and two little clouds turn up in Minicraft's dream as miniatures to find."
     ],
