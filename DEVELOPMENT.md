@@ -48,3 +48,9 @@ Pandorical's block sync. A connected mass is gathered (faces only, up to 2,048 b
 whole and moved in one tick, driven by its lowest, most north-west block. Riders are teleported to an
 absolute height with an upward impulse so the ride is smooth. Leak particles are emitted server-side
 from random ticks, because the client runs a Pandorical stand-in, not `CloudBlock`.
+
+Cloud lets sky light through. A chunk saved back when it did not keeps its saved shadow, and the
+mob spawns under it, so `mixin/StaleCloudLightMixin.java` drops the saved sky light of any chunk
+that `block/StaleCloudLight.java` finds stale (open air under cloud with only cloud and sky above,
+saved at zero) and marks it unlit, at read rather than after load, so vanilla relights it as if fresh
+from worldgen.
