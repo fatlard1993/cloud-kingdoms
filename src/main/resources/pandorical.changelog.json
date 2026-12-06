@@ -3,6 +3,9 @@
     "Clouds you can land on. From the ground they are weather and nothing else, but plant a magic bean and a beanstalk grows up to whatever is sitting on the cloud layer above you."
   ],
   "versions": {
+    "1.2.2": [
+      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
+    ],
     "1.2.1": [
       "Names Minicraft 0.4.0 or newer as the optional companion that stands miniatures in a kingdom.",
       "Villagers forget which kingdoms are overhead and which stalks they have seen when the server stops, so the next world's sky is not answered from the last one's.",
