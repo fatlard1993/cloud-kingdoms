@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Sky Herald", "disguise": "minecraft:allay" },
     "name": "Cloud Kingdoms",
     "icon": "cloud-kingdoms-justfatlard:magic_bean",
     "about": [
