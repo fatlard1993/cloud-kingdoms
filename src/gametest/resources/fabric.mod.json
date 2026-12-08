@@ -9,7 +9,8 @@
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.cloud_kingdoms.gametest.SmokeTest",
-			"justfatlard.cloud_kingdoms.gametest.Showcase"
+			"justfatlard.cloud_kingdoms.gametest.Showcase",
+			"justfatlard.cloud_kingdoms.gametest.CreativeTabPlacing"
 		]
 	},
 	"depends": {
