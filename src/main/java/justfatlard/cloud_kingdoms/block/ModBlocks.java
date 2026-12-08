@@ -13,10 +13,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+import net.minecraft.world.level.material.MapColor;
 /** The mod's blocks, and the cloud state constant the generators build everything out of. */
 public final class ModBlocks {
 
@@ -38,11 +39,11 @@ public final class ModBlocks {
 
 		return BlockBehaviour.Properties.of()
 			.setId(key)
-			.mapColor(DyeColor.WHITE)
+			.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.WHITE))
 			// Soft enough to dig through a deck by hand, hard enough that tunnelling a kingdom is
 			// a decision. Cloud is not the prize; what the drop needs Silk Touch for is.
 			.strength(0.4f)
-			.sound(SoundType.WOOL)
+			.sound(BlockSoundSets.WOOL)
 			// Random ticks are what carry the drip: see CloudBlock.randomTick.
 			.randomTicks();
 	}
@@ -53,14 +54,14 @@ public final class ModBlocks {
 
 		return BlockBehaviour.Properties.of()
 			.setId(key)
-			.mapColor(DyeColor.GREEN)
+			.mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(DyeColor.GREEN))
 			// No collision, because climbing a column means standing inside it. The block is in
 			// #minecraft:climbable, which is what actually carries you up; without the collision
 			// being off you would be stopped by the thing you are trying to climb.
 			.noCollision()
 			.noOcclusion()
 			.strength(0.3f)
-			.sound(SoundType.VINE)
+			.sound(BlockSoundSets.VINE)
 			// Cut a beanstalk and you get nothing. Said here rather than as an empty loot table,
 			// which is a file a reader has to open before learning it says nothing.
 			.noLootTable();
