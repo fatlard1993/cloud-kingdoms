@@ -3,6 +3,10 @@
     "Clouds you can land on. From the ground they are weather and nothing else, but plant a magic bean and a beanstalk grows up to whatever is sitting on the cloud layer above you."
   ],
   "versions": {
+    "1.2.4": [
+      "The short description says the clouds can be landed on and how to reach them.",
+      "Cloud is in the creative Natural Blocks tab straight after snow, and the magic bean after the pitcher pod, with the seeds."
+    ],
     "1.2.3": [
       "The demo's guide is Sky Herald as an allay, where npcd is installed."
     ],
