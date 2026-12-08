@@ -1,7 +1,7 @@
 package justfatlard.cloud_kingdoms.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.LongArgumentType;
+import net.minecraft.commands.arguments.LongArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import justfatlard.cloud_kingdoms.block.CloudBlock;
 import justfatlard.cloud_kingdoms.block.ModBlocks;
@@ -29,6 +29,7 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Map;
 
+import net.minecraft.commands.CommandPermissionLevels;
 /**
  * {@code /cloudkingdom <tier> [seed]}: builds one kingdom in the sky above the caller.
  *
@@ -46,15 +47,15 @@ public final class CloudKingdomCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("cloudkingdom")
-			.requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER));
+			.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS));
 
 		for (Kingdom kingdom : Kingdom.values()) {
 			root.then(Commands.literal(kingdom.id())
 				.executes(context -> build(context.getSource(), kingdom,
 					context.getSource().getLevel().getRandom().nextLong()))
-				.then(Commands.argument("seed", LongArgumentType.longArg())
+				.then(Commands.argument("seed", LongArgument.longArg())
 					.executes(context -> build(context.getSource(), kingdom,
-						LongArgumentType.getLong(context, "seed")))));
+						LongArgument.getLong(context, "seed")))));
 		}
 
 		dispatcher.register(root);
