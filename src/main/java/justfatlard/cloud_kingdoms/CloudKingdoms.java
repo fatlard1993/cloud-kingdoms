@@ -7,6 +7,9 @@ import justfatlard.cloud_kingdoms.item.ModItems;
 import justfatlard.cloud_kingdoms.worldgen.CloudStructureRegistration;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Items;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -21,6 +24,13 @@ public class CloudKingdoms implements ModInitializer {
 		ModItems.register();
 		BeanLoot.register();
 		CloudStructureRegistration.register();
+
+		// Cloud with snow, the block a client stands it in with; the bean with the seeds it is
+		// planted like.
+		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(output -> {
+			output.insertAfter(Items.SNOW, ModBlocks.CLOUD);
+			output.insertAfter(Items.PITCHER_POD, ModItems.MAGIC_BEAN);
+		});
 
 		CommandRegistrationCallback.EVENT.register(
 			(dispatcher, registryAccess, environment) -> CloudKingdomCommand.register(dispatcher));
