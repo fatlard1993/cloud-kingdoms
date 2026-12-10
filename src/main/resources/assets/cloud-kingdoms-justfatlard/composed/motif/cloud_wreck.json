@@ -1,0 +1,30 @@
+{
+  "sound": "minecraft:block.note_block.flute",
+  "volume": 0.35,
+  "pitch": 1.189,
+  "release": 0.9,
+  "treble": 0.6,
+  "attack": 0.05,
+  "pattern": [
+    {
+      "delay": 0,
+      "pitch": 1.0,
+      "volume": 1.0
+    },
+    {
+      "delay": 7,
+      "pitch": 0.891,
+      "volume": 1.0
+    },
+    {
+      "delay": 14,
+      "pitch": 0.749,
+      "volume": 1.0
+    },
+    {
+      "delay": 21,
+      "pitch": 0.794,
+      "volume": 0.85
+    }
+  ]
+}

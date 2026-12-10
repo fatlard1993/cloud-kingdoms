@@ -1,0 +1,29 @@
+{
+  "sound": "minecraft:block.note_block.chime",
+  "volume": 0.35,
+  "pitch": 1.122,
+  "release": 0.9,
+  "treble": 0.6,
+  "pattern": [
+    {
+      "delay": 0,
+      "pitch": 1.0,
+      "volume": 1.0
+    },
+    {
+      "delay": 4,
+      "pitch": 1.189,
+      "volume": 1.0
+    },
+    {
+      "delay": 8,
+      "pitch": 1.0,
+      "volume": 1.0
+    },
+    {
+      "delay": 16,
+      "pitch": 1.498,
+      "volume": 0.85
+    }
+  ]
+}
