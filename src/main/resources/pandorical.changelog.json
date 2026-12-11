@@ -3,6 +3,9 @@
     "Clouds you can land on. From the ground they are weather and nothing else, but plant a magic bean and a beanstalk grows up to whatever is sitting on the cloud layer above you."
   ],
   "versions": {
+    "1.2.6": [
+      "A Pandorical player's first visit to a cloud kingdom plays a few airy flute notes of its own, with a tune of their own for a citadel, a spire, a forge, a tarn and a wreck, in place of the plain chime."
+    ],
     "1.2.5": [
       "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
     ],
