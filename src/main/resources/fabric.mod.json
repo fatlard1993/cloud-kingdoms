@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/cloud-kingdoms"
+    "sources": "https://github.com/fatlard1993/cloud-kingdoms",
+    "issues": "https://github.com/fatlard1993/cloud-kingdoms/issues"
   },
   "license": "MIT",
   "icon": "assets/cloud-kingdoms-justfatlard/icon.png",
