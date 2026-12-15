@@ -73,7 +73,7 @@ public final class ModBlocks {
 
 		Registry.register(BuiltInRegistries.BLOCK, cloudId, CLOUD);
 		Registry.register(BuiltInRegistries.ITEM, cloudId,
-			new BlockItem(CLOUD, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, cloudId))));
+			new BlockItem(CLOUD, new Item.Properties().setId(ResourceKey.create(Registries.ITEM, cloudId)).useBlockDescriptionPrefix()));
 
 		// Block only, with no item form: a beanstalk is planted from a bean and drops nothing when
 		// cut, so there is no stack of them for an item to represent.
