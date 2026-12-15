@@ -4,28 +4,7 @@ Clouds you can land on: seven kinds of floating island in the overworld cloud la
 
 From the ground a kingdom looks like the rest of the cloud layer. Its underside is flat at y=192, where the client draws clouds, and its outline is squared off to a 6-block grid, so from below it reads as weather.
 
-## Screenshots
-
 ![A citadel in the cloud layer: terraces of cloud, a chest, and the giant that guards it](citadel.png)
-
-## Finding one
-
-```
-/locate structure cloud-kingdoms-justfatlard:cloud_spire
-```
-
-The structures are `cloud_bank`, `cloud_tarn`, `cloud_spire`, `cloud_forge`, `cloud_homestead`, `cloud_citadel` and `cloud_wreck`. They generate over any overworld biome.
-
-Two tiers can be spotted from the ground: a **tarn rains** out of its underside and a **forge smokes** out of its own.
-
-An operator can build one in the sky over where they are standing:
-
-```
-/cloudkingdom citadel          # random seed
-/cloudkingdom citadel 12345    # reproducible
-```
-
-The tier is one of `bank`, `tarn`, `spire`, `forge`, `homestead`, `citadel` or `wreck`.
 
 ## Magic beans
 
@@ -36,6 +15,10 @@ A **magic bean** turns up in about one in nineteen chests in village houses (pla
 Plant one on top of a solid block. It needs **water within four blocks of the roots, or open sky** above them; if it has neither, it says so and is not used up. It waits for nightfall, then grows a **beanstalk** straight up to y=202, ten blocks above the cloud layer, through anything in the way except unbreakable blocks like bedrock. What it breaks drops as items at the bottom. Once started it keeps growing through dawn, and a stalk that stops for lack of water starts again when water is placed beside it.
 
 The stalk is climbable. Cut any block of it and everything above comes down, dropping nothing.
+
+## Finding one
+
+Kingdoms sit over any overworld biome. Two tiers can be spotted from the ground: a **tarn rains** out of its underside and a **forge smokes** out of its own.
 
 ## The seven tiers
 
@@ -50,12 +33,6 @@ The stalk is climbable. Cut any block of it and everything above comes down, dro
 | **Wreck** | ~105 blocks | An End ship crashed into the deck, 3-4 deck chests | 2-5: breezes, sometimes an illusioner, plus the ship's own shulkers |
 
 Counts roll per kingdom. Everything placed with the kingdom is persistent and does not despawn.
-
-Rarity, as structure-set spacing in chunks (a data pack can change any of them):
-
-| Bank | Tarn | Spire | Forge | Homestead | Citadel | Wreck |
-|---|---|---|---|---|---|---|
-| 64 | 112 | 144 | 208 | 288 | 320 | 384 |
 
 ### Bank
 
@@ -107,7 +84,7 @@ Three things stop it:
 
 - **The layer.** At or above y=192 cloud never moves; up there it is an ordinary building block.
 - **Something solid overhead**, until that is removed.
-- **Slime or honey touching any block of the mass.** One sticky block moors the whole raft. The list is the block tag `cloud-kingdoms-justfatlard:anchors_cloud`, which a data pack can extend.
+- **Slime or honey touching any block of the mass.** One sticky block moors the whole raft.
 
 A rising cloud carries whatever is standing on it, and a water or lava source sitting on it rides up with it.
 
@@ -127,14 +104,45 @@ A rising cloud carries whatever is standing on it, and a water or lava source si
 - **[Block Tip](https://github.com/fatlard1993/block-tip)**: the beanstalk's card shows a bamboo icon.
 - **[Minicraft](https://github.com/fatlard1993/minicraft)** (0.4.0 or newer): a cloud with a lily pond and a cloud with a ruined spire turn up in its dream as miniatures to find. A citadel's hall keeps a model of a spire, a homestead a piece of furniture, and a tarn something of the dream sitting by its pond.
 
-## Pandorical
+## For server owners
+
+### Pandorical
 
 Cloud Kingdoms goes on the server only, and **Pandorical is required there and on every player's client**: the cloud and the beanstalk are new blocks and the magic bean is a new item, and a client without Pandorical has no entry for them.
 
-## Development
+### Finding and building one
+
+```
+/locate structure cloud-kingdoms-justfatlard:cloud_spire
+```
+
+The structures are `cloud_bank`, `cloud_tarn`, `cloud_spire`, `cloud_forge`, `cloud_homestead`, `cloud_citadel` and `cloud_wreck`. They generate over any overworld biome.
+
+An op can build one in the sky over where they are standing:
+
+```
+/cloudkingdom citadel          # random seed
+/cloudkingdom citadel 12345    # reproducible
+```
+
+The tier is one of `bank`, `tarn`, `spire`, `forge`, `homestead`, `citadel` or `wreck`.
+
+### Rarity
+
+Structure-set spacing in chunks (a data pack can change any of them):
+
+| Bank | Tarn | Spire | Forge | Homestead | Citadel | Wreck |
+|---|---|---|---|---|---|---|
+| 64 | 112 | 144 | 208 | 288 | 320 | 384 |
+
+### Data packs
+
+What moors a rising cloud is the block tag `cloud-kingdoms-justfatlard:anchors_cloud`, slime and honey to begin with, which a data pack can extend.
+
+### Development
 
 Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
