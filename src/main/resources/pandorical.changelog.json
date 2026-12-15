@@ -8,7 +8,7 @@
       "A Pandorical player's first visit to a cloud kingdom plays a few airy flute notes of its own, with a tune of their own for a citadel, a spire, a forge, a tarn and a wreck, in place of the plain chime."
     ],
     "1.2.5": [
-      "Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+      "Runs on Minecraft 26.4."
     ],
     "1.2.4": [
       "The short description says the clouds can be landed on and how to reach them.",
@@ -16,9 +16,6 @@
     ],
     "1.2.3": [
       "The demo's guide is Sky Herald as an allay, where npcd is installed."
-    ],
-    "1.2.2": [
-      "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
     ],
     "1.2.1": [
       "Names Minicraft 0.4.0 or newer as the optional companion that stands miniatures in a kingdom.",
@@ -28,9 +25,6 @@
     "1.2.0": [
       "With Minicraft installed, a citadel keeps a model of a spire, a homestead a piece of furniture and a tarn something of the dream by its pond, and two little clouds turn up in Minicraft's dream as miniatures to find."
     ],
-    "1.1.8": [
-      "Describes itself in one short line of what it adds."
-    ],
     "1.1.7": [
       "A rising raft no longer has every block walk the whole raft each step, and a raft too big to move as one stops re-measuring itself block by block.",
       "Each chunk of a kingdom writes only its own share of the ruins, and the drawn kingdom is let go once every chunk has."
@@ -39,9 +33,6 @@
       "A demo to play in PvP Dimensions' onboarding.",
       "Clouds no longer cast a shadow: white from underneath, and no mobs spawning in the dark below a kingdom.",
       "Kingdoms in existing worlds lose their shadow too: chunks saved with the old dark light are relit when they load."
-    ],
-    "1.1.5": [
-      "Drop changelog notes for changes nothing in the game shows."
     ],
     "1.1.0": [
       "The village talks about the sky.",
