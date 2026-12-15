@@ -20,6 +20,7 @@ public class CloudKingdoms implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		justfatlard.pandorical.api.PandoricalApi.commandHelp().describe("/cloudkingdom", "For operators: build a cloud citadel in the sky over where you stand");
 		ModBlocks.register();
 		ModItems.register();
 		BeanLoot.register();
