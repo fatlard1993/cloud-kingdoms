@@ -1,5 +1,12 @@
 {
   "block.cloud-kingdoms-justfatlard.cloud": "Cloud",
   "block.cloud-kingdoms-justfatlard.beanstalk": "Beanstalk",
-  "item.cloud-kingdoms-justfatlard.magic_bean": "Magic Bean"
+  "item.cloud-kingdoms-justfatlard.magic_bean": "Magic Bean",
+  "structure.cloud-kingdoms-justfatlard.cloud_bank": "Cloud Bank",
+  "structure.cloud-kingdoms-justfatlard.cloud_citadel": "Cloud Citadel",
+  "structure.cloud-kingdoms-justfatlard.cloud_forge": "Cloud Forge",
+  "structure.cloud-kingdoms-justfatlard.cloud_homestead": "Cloud Homestead",
+  "structure.cloud-kingdoms-justfatlard.cloud_spire": "Cloud Spire",
+  "structure.cloud-kingdoms-justfatlard.cloud_tarn": "Cloud Tarn",
+  "structure.cloud-kingdoms-justfatlard.cloud_wreck": "Cloud Wreck"
 }
