@@ -22,6 +22,8 @@ The stalk is climbable. Cut any block of it and everything above comes down, dro
 
 Kingdoms sit over any overworld biome. Two tiers can be spotted from the ground: a **tarn rains** out of its underside and a **forge smokes** out of its own.
 
+With cheats on, `/locate structure cloud-kingdoms-justfatlard:cloud_spire` finds the nearest spire, and `/cloudkingdom spire` builds one in the sky over where you stand. Any tier works in either: bank, tarn, spire, forge, homestead, citadel or wreck.
+
 ## The seven tiers
 
 | | Cloud | What is on it | Who is there |
@@ -68,7 +70,7 @@ Chests: nether wart, fungi, soul sand, gold nuggets and ingots, cooked porkchop,
 
 ### Citadel
 
-A ring of broken pillars around a sealed vault with a breeze spawner inside, and half the time a vex spawner in the hall. Every citadel has a **giant**: a hundred hearts, fifty attack damage, walking at a zombie's pace. This mod gives giants AI, so a summoned one fights too. One citadel in five has a **Golden Goose** beside the giant: a white chicken that lays 1-3 gold nuggets instead of an egg every 5-10 minutes.
+A ring of broken pillars around a sealed vault with a breeze spawner inside, and half the time a vex spawner in the hall. Every citadel has a **giant**: fifty hearts, fifty attack damage, walking at a zombie's pace. This mod gives giants AI, so a summoned one fights too. One citadel in five has a **Golden Goose** beside the giant: a white chicken that lays 1-3 gold nuggets instead of an egg every 5-10 minutes.
 
 Chests: ender pearls, chorus fruit, shulker shells, end rods, End stone and purpur, obsidian, diamonds, diamond sword, chestplate or boots, rarely an elytra.
 
@@ -110,7 +112,7 @@ A rising cloud carries whatever is standing on it, and a water or lava source si
 
 ### Pandorical
 
-Cloud Kingdoms goes on the server only, and **Pandorical is required there and on every player's client**: the cloud and the beanstalk are new blocks and the magic bean is a new item, and a client without Pandorical has no entry for them.
+Cloud Kingdoms goes on the server only, with [Fabric API](https://modrinth.com/mod/fabric-api), and **[Pandorical](https://github.com/fatlard1993/pandorical) is required there and on every player's client**: the cloud and the beanstalk are new blocks and the magic bean is a new item, and a client without Pandorical has no entry for them.
 
 ### Finding and building one
 
@@ -143,7 +145,7 @@ What moors a rising cloud is the block tag `cloud-kingdoms-justfatlard:anchors_c
 
 ### Development
 
-Installing is in [DEVELOPMENT.md](DEVELOPMENT.md).
+Installing and how a kingdom is generated are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ### License
 
