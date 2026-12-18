@@ -6,7 +6,7 @@ Clouds you can land on: seven kinds of floating island in the overworld cloud la
 
 From the ground a kingdom looks like the rest of the cloud layer. Its underside is flat at y=192, where the client draws clouds, and its outline is squared off to a 6-block grid, so from below it reads as weather.
 
-![A citadel in the cloud layer: terraces of cloud, a chest, and the giant that guards it](citadel.png)
+![A citadel in the cloud layer: terraces of cloud, a chest, and the giant that guards it](screenshots/citadel.jpg)
 
 ## Magic beans
 
