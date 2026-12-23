@@ -12,7 +12,8 @@
 			"justfatlard.cloud_kingdoms.gametest.SmokeTest",
 			"justfatlard.cloud_kingdoms.gametest.Showcase",
 			"justfatlard.cloud_kingdoms.gametest.CreativeTabPlacing",
-			"justfatlard.cloud_kingdoms.gametest.StandInsSoundAlike"
+			"justfatlard.cloud_kingdoms.gametest.StandInsSoundAlike",
+			"justfatlard.cloud_kingdoms.gametest.TraderCurio"
 		]
 	},
 	"depends": {
