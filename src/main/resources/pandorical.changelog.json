@@ -4,6 +4,9 @@
     "Clouds you can land on. From the ground they are weather and nothing else, but plant a magic bean and a beanstalk grows up to whatever is sitting on the cloud layer above you."
   ],
   "versions": {
+    "1.2.11": [
+      "A magic bean is a curio a wandering trader may bring, first in his list, for 16 emeralds instead of 24, and no longer one of his usual offers."
+    ],
     "1.2.8": [
       "The first time you find a kind of cloud kingdom it is named, as Cloud Citadel or Cloud Tarn, where it gave its id in words."
     ],
