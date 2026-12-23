@@ -24,6 +24,7 @@ public class CloudKingdoms implements ModInitializer {
 		ModBlocks.register();
 		ModItems.register();
 		BeanLoot.register();
+		Finds.register();
 		CloudStructureRegistration.register();
 
 		// Cloud with snow, the block a client stands it in with; the bean with the seeds it is
