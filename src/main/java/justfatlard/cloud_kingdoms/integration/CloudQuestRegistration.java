@@ -222,8 +222,7 @@ public final class CloudQuestRegistration {
 
 		Item roofing = roofingFor(villager);
 		return new FetchItemQuest(villagerName, villager.getUUID(), roofing, 12, 4)
-			.withAsk("That green thing came up through a roof on the north side in the night and took the roof with it. "
-				+ "There's a family in there sleeping under a sky they did not ask for. Twelve of these and I'll close it back up.");
+			.withAsk("Have you seen the giant beanstalk? It's so close to our houses that I want to make my roof stronger. Would you bring me 12 of these?");
 	}
 
 	/** What this village roofs in, so the patch matches the house it goes on. */
